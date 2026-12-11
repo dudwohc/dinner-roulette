@@ -1,0 +1,403 @@
+!DOCTYPE html
+html lang=ko
+head
+meta charset=UTF-8
+meta name=viewport content=width=device-width, initial-scale=1.0
+title🍽️ Dinner Roulettetitle
+
+style
+{
+    margin0;
+    padding0;
+    box-sizingborder-box;
+}
+
+body{
+    min-height100vh;
+    displayflex;
+    justify-contentcenter;
+    align-itemscenter;
+
+    font-family'Segoe UI', sans-serif;
+
+    background
+    radial-gradient(circle at top,
+    #2b2b2b 0%,
+    #111 50%,
+    #000 100%);
+}
+
+.container{
+
+    width95%;
+    max-width850px;
+
+    text-aligncenter;
+
+    padding40px;
+
+    border-radius30px;
+
+    backgroundrgba(255,255,255,0.08);
+
+    backdrop-filterblur(20px);
+
+    border1px solid rgba(255,255,255,0.15);
+
+    box-shadow
+    0 8px 32px rgba(0,0,0,0.5);
+}
+
+h1{
+    color#FFD700;
+    font-size42px;
+    letter-spacing3px;
+
+    text-shadow
+    0 0 10px #FFD700,
+    0 0 25px #FFD700;
+}
+
+.subtitle{
+    color#ccc;
+    margin-top10px;
+    margin-bottom30px;
+}
+
+.wheel-wrapper{
+    positionrelative;
+    displayflex;
+    justify-contentcenter;
+    align-itemscenter;
+}
+
+.pointer{
+    positionabsolute;
+    top-18px;
+    width0;
+    height0;
+    z-index10;
+
+    border-left22px solid transparent;
+    border-right22px solid transparent;
+    border-top45px solid #FFD700;
+
+    filterdrop-shadow(0 0 8px gold);
+}
+
+canvas{
+    border-radius50%;
+    box-shadow
+        0 0 25px rgba(255,215,0,0.3),
+        0 0 50px rgba(255,215,0,0.15);
+}
+
+.spin-btn{
+
+    margin-top35px;
+
+    bordernone;
+
+    padding18px 45px;
+
+    font-size20px;
+
+    font-weightbold;
+
+    border-radius50px;
+
+    cursorpointer;
+
+    background
+    linear-gradient(
+    135deg,
+    #FFD700,
+    #FFA500
+    );
+
+    colorblack;
+
+    transition0.3s;
+}
+
+.spin-btnhover{
+
+    transformtranslateY(-3px);
+
+    box-shadow
+    0 0 20px gold,
+    0 0 40px rgba(255,215,0,0.4);
+}
+
+.result{
+
+    margin-top30px;
+
+    min-height80px;
+
+    color#FFD700;
+
+    font-size32px;
+
+    font-weightbold;
+}
+
+.history{
+
+    margin-top25px;
+
+    color#ddd;
+}
+
+.history ul{
+    list-stylenone;
+    margin-top10px;
+}
+
+.history li{
+    padding5px;
+}
+
+@keyframes pop{
+
+    0%{
+        transformscale(0.5);
+        opacity0;
+    }
+
+    70%{
+        transformscale(1.2);
+    }
+
+    100%{
+        transformscale(1);
+        opacity1;
+    }
+}
+
+.show{
+    animationpop 0.6s ease;
+}
+style
+head
+
+body
+
+div class=container
+
+    h1🍽️ DINNER ROULETTEh1
+
+    div class=subtitle
+        오늘 저녁 메뉴를 랜덤으로 선택해보세요
+    div
+
+    div class=wheel-wrapper
+
+        div class=pointerdiv
+
+        canvas
+            id=wheel
+            width=500
+            height=500
+        canvas
+
+    div
+
+    button
+        class=spin-btn
+        onclick=spinWheel()
+        🎲 룰렛 돌리기
+    button
+
+    div
+        id=result
+        class=result
+        메뉴를 선택해보세요!
+    div
+
+    div class=history
+        h3최근 결과h3
+        ul id=historyListul
+    div
+
+div
+
+script
+
+const options = [
+    🍕 피자,
+    🍗 치킨,
+    🍜 마라탕,
+    🥟 탕수육,
+    🍔 햄버거,
+    🥪 샌드위치
+];
+
+const colors = [
+    #ff7675,
+    #fdcb6e,
+    #55efc4,
+    #74b9ff,
+    #a29bfe,
+    #fd79a8
+];
+
+const canvas = document.getElementById(wheel);
+const ctx = canvas.getContext(2d);
+
+const centerX = canvas.width  2;
+const centerY = canvas.height  2;
+const radius = 230;
+
+let rotation = 0;
+
+function drawWheel(){
+
+    const arc =
+    (Math.PI  2)  options.length;
+
+    for(let i=0;ioptions.length;i++){
+
+        const start = i  arc;
+        const end = start + arc;
+
+        ctx.beginPath();
+
+        ctx.moveTo(centerX,centerY);
+
+        ctx.arc(
+            centerX,
+            centerY,
+            radius,
+            start,
+            end
+        );
+
+        ctx.closePath();
+
+        ctx.fillStyle = colors[i];
+
+        ctx.fill();
+
+        ctx.strokeStyle =
+        rgba(255,255,255,0.4);
+
+        ctx.stroke();
+
+        ctx.save();
+
+        ctx.translate(
+            centerX,
+            centerY
+        );
+
+        ctx.rotate(
+            start + arc2
+        );
+
+        ctx.fillStyle =
+        #fff;
+
+        ctx.font =
+        bold 20px Segoe UI;
+
+        ctx.textAlign =
+        right;
+
+        ctx.fillText(
+            options[i],
+            radius - 20,
+            10
+        );
+
+        ctx.restore();
+    }
+
+    ctx.beginPath();
+
+    ctx.arc(
+        centerX,
+        centerY,
+        35,
+        0,
+        Math.PI2
+    );
+
+    ctx.fillStyle=#FFD700;
+    ctx.fill();
+}
+
+drawWheel();
+
+function spinWheel(){
+
+    const result =
+    document.getElementById(result);
+
+    const history =
+    document.getElementById(historyList);
+
+    const selected =
+    Math.floor(
+        Math.random() 
+        options.length
+    );
+
+    const sector =
+    360  options.length;
+
+    const target =
+    (360  6)
+    +
+    (
+        360 -
+        (
+            selected  sector
+            +
+            sector2
+        )
+    );
+
+    rotation += target;
+
+    canvas.style.transition =
+    transform 5s cubic-bezier(.17,.67,.12,.99);
+
+    canvas.style.transform =
+    `rotate(${rotation}deg)`;
+
+    result.innerHTML =
+    🎲 선택 중...;
+
+    setTimeout(()={
+
+        result.innerHTML =
+        `🎉 오늘의 메뉴br${options[selected]}`;
+
+        result.classList.remove(show);
+
+        void result.offsetWidth;
+
+        result.classList.add(show);
+
+        const li =
+        document.createElement(li);
+
+        li.textContent =
+        options[selected];
+
+        history.prepend(li);
+
+        if(history.children.length  5){
+            history.removeChild(
+                history.lastChild
+            );
+        }
+
+    },5000);
+}
+
+script
+
+body
+html
