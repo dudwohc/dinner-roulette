@@ -1,26 +1,25 @@
-!DOCTYPE html
-html lang=ko
-head
-meta charset=UTF-8
-meta name=viewport content=width=device-width, initial-scale=1.0
-title🍽️ Dinner Roulettetitle
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍽️ Dinner Roulette</title>
 
-style
-{
-    margin0;
-    padding0;
-    box-sizingborder-box;
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 body{
-    min-height100vh;
-    displayflex;
-    justify-contentcenter;
-    align-itemscenter;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
 
-    font-family'Segoe UI', sans-serif;
-
-    background
+    background:
     radial-gradient(circle at top,
     #2b2b2b 0%,
     #111 50%,
@@ -28,281 +27,245 @@ body{
 }
 
 .container{
+    width:95%;
+    max-width:850px;
 
-    width95%;
-    max-width850px;
+    text-align:center;
 
-    text-aligncenter;
+    padding:40px;
 
-    padding40px;
+    border-radius:30px;
 
-    border-radius30px;
+    background:rgba(255,255,255,0.08);
 
-    backgroundrgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
 
-    backdrop-filterblur(20px);
+    border:1px solid rgba(255,255,255,0.15);
 
-    border1px solid rgba(255,255,255,0.15);
-
-    box-shadow
-    0 8px 32px rgba(0,0,0,0.5);
+    box-shadow:0 8px 32px rgba(0,0,0,0.5);
 }
 
 h1{
-    color#FFD700;
-    font-size42px;
-    letter-spacing3px;
+    color:#FFD700;
+    font-size:42px;
+    letter-spacing:3px;
 
-    text-shadow
+    text-shadow:
     0 0 10px #FFD700,
     0 0 25px #FFD700;
 }
 
 .subtitle{
-    color#ccc;
-    margin-top10px;
-    margin-bottom30px;
+    color:#ccc;
+    margin-top:10px;
+    margin-bottom:30px;
 }
 
 .wheel-wrapper{
-    positionrelative;
-    displayflex;
-    justify-contentcenter;
-    align-itemscenter;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 .pointer{
-    positionabsolute;
-    top-18px;
-    width0;
-    height0;
-    z-index10;
+    position:absolute;
+    top:-18px;
+    width:0;
+    height:0;
+    z-index:10;
 
-    border-left22px solid transparent;
-    border-right22px solid transparent;
-    border-top45px solid #FFD700;
+    border-left:22px solid transparent;
+    border-right:22px solid transparent;
+    border-top:45px solid #FFD700;
 
-    filterdrop-shadow(0 0 8px gold);
+    filter:drop-shadow(0 0 8px gold);
 }
 
 canvas{
-    border-radius50%;
-    box-shadow
+    border-radius:50%;
+    box-shadow:
         0 0 25px rgba(255,215,0,0.3),
         0 0 50px rgba(255,215,0,0.15);
 }
 
 .spin-btn{
+    margin-top:35px;
 
-    margin-top35px;
+    border:none;
 
-    bordernone;
+    padding:18px 45px;
 
-    padding18px 45px;
+    font-size:20px;
 
-    font-size20px;
+    font-weight:bold;
 
-    font-weightbold;
+    border-radius:50px;
 
-    border-radius50px;
+    cursor:pointer;
 
-    cursorpointer;
-
-    background
-    linear-gradient(
-    135deg,
+    background:
+    linear-gradient(135deg,
     #FFD700,
-    #FFA500
-    );
+    #FFA500);
 
-    colorblack;
+    color:black;
 
-    transition0.3s;
+    transition:0.3s;
 }
 
-.spin-btnhover{
+.spin-btn:hover{
+    transform:translateY(-3px);
 
-    transformtranslateY(-3px);
-
-    box-shadow
+    box-shadow:
     0 0 20px gold,
     0 0 40px rgba(255,215,0,0.4);
 }
 
 .result{
+    margin-top:30px;
+    min-height:80px;
 
-    margin-top30px;
+    color:#FFD700;
 
-    min-height80px;
+    font-size:32px;
 
-    color#FFD700;
-
-    font-size32px;
-
-    font-weightbold;
+    font-weight:bold;
 }
 
 .history{
-
-    margin-top25px;
-
-    color#ddd;
+    margin-top:25px;
+    color:#ddd;
 }
 
 .history ul{
-    list-stylenone;
-    margin-top10px;
+    list-style:none;
+    margin-top:10px;
 }
 
 .history li{
-    padding5px;
+    padding:5px;
 }
 
 @keyframes pop{
-
     0%{
-        transformscale(0.5);
-        opacity0;
+        transform:scale(0.5);
+        opacity:0;
     }
 
     70%{
-        transformscale(1.2);
+        transform:scale(1.2);
     }
 
     100%{
-        transformscale(1);
-        opacity1;
+        transform:scale(1);
+        opacity:1;
     }
 }
 
 .show{
-    animationpop 0.6s ease;
+    animation:pop 0.6s ease;
 }
-style
-head
+</style>
+</head>
 
-body
+<body>
 
-div class=container
+<div class="container">
 
-    h1🍽️ DINNER ROULETTEh1
+    <h1>🍽️ DINNER ROULETTE</h1>
 
-    div class=subtitle
+    <div class="subtitle">
         오늘 저녁 메뉴를 랜덤으로 선택해보세요
-    div
+    </div>
 
-    div class=wheel-wrapper
+    <div class="wheel-wrapper">
 
-        div class=pointerdiv
+        <div class="pointer"></div>
 
-        canvas
-            id=wheel
-            width=500
-            height=500
-        canvas
+        <canvas
+            id="wheel"
+            width="500"
+            height="500">
+        </canvas>
 
-    div
+    </div>
 
-    button
-        class=spin-btn
-        onclick=spinWheel()
+    <button
+        class="spin-btn"
+        onclick="spinWheel()">
         🎲 룰렛 돌리기
-    button
+    </button>
 
-    div
-        id=result
-        class=result
+    <div
+        id="result"
+        class="result">
         메뉴를 선택해보세요!
-    div
+    </div>
 
-    div class=history
-        h3최근 결과h3
-        ul id=historyListul
-    div
+    <div class="history">
+        <h3>최근 결과</h3>
+        <ul id="historyList"></ul>
+    </div>
 
-div
+</div>
 
-script
-
+<script>
 const options = [
-    🍕 피자,
-    🍗 치킨,
-    🍜 마라탕,
-    🥟 탕수육,
-    🍔 햄버거,
-    🥪 샌드위치
+    "🍕 피자",
+    "🍗 치킨",
+    "🍜 마라탕",
+    "🥟 탕수육",
+    "🍔 햄버거",
+    "🥪 샌드위치"
 ];
 
 const colors = [
-    #ff7675,
-    #fdcb6e,
-    #55efc4,
-    #74b9ff,
-    #a29bfe,
-    #fd79a8
+    "#ff7675",
+    "#fdcb6e",
+    "#55efc4",
+    "#74b9ff",
+    "#a29bfe",
+    "#fd79a8"
 ];
 
-const canvas = document.getElementById(wheel);
-const ctx = canvas.getContext(2d);
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
 
-const centerX = canvas.width  2;
-const centerY = canvas.height  2;
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
 const radius = 230;
 
 let rotation = 0;
 
-function drawWheel(){
+function drawWheel() {
 
-    const arc =
-    (Math.PI  2)  options.length;
+    const arc = (Math.PI * 2) / options.length;
 
-    for(let i=0;ioptions.length;i++){
+    for(let i = 0; i < options.length; i++) {
 
-        const start = i  arc;
+        const start = i * arc;
         const end = start + arc;
 
         ctx.beginPath();
-
-        ctx.moveTo(centerX,centerY);
-
-        ctx.arc(
-            centerX,
-            centerY,
-            radius,
-            start,
-            end
-        );
-
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, start, end);
         ctx.closePath();
 
         ctx.fillStyle = colors[i];
-
         ctx.fill();
 
-        ctx.strokeStyle =
-        rgba(255,255,255,0.4);
-
+        ctx.strokeStyle = "rgba(255,255,255,0.4)";
         ctx.stroke();
 
         ctx.save();
 
-        ctx.translate(
-            centerX,
-            centerY
-        );
+        ctx.translate(centerX, centerY);
+        ctx.rotate(start + arc / 2);
 
-        ctx.rotate(
-            start + arc2
-        );
-
-        ctx.fillStyle =
-        #fff;
-
-        ctx.font =
-        bold 20px Segoe UI;
-
-        ctx.textAlign =
-        right;
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 20px Segoe UI";
+        ctx.textAlign = "right";
 
         ctx.fillText(
             options[i],
@@ -314,16 +277,8 @@ function drawWheel(){
     }
 
     ctx.beginPath();
-
-    ctx.arc(
-        centerX,
-        centerY,
-        35,
-        0,
-        Math.PI2
-    );
-
-    ctx.fillStyle=#FFD700;
+    ctx.arc(centerX, centerY, 35, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFD700";
     ctx.fill();
 }
 
@@ -332,72 +287,57 @@ drawWheel();
 function spinWheel(){
 
     const result =
-    document.getElementById(result);
+    document.getElementById("result");
 
     const history =
-    document.getElementById(historyList);
+    document.getElementById("historyList");
 
     const selected =
-    Math.floor(
-        Math.random() 
-        options.length
-    );
+    Math.floor(Math.random() * options.length);
 
     const sector =
-    360  options.length;
+    360 / options.length;
 
     const target =
-    (360  6)
-    +
-    (
-        360 -
-        (
-            selected  sector
-            +
-            sector2
-        )
-    );
+    (360 * 6) +
+    (360 - (selected * sector + sector / 2));
 
     rotation += target;
 
     canvas.style.transition =
-    transform 5s cubic-bezier(.17,.67,.12,.99);
+    "transform 5s cubic-bezier(.17,.67,.12,.99)";
 
     canvas.style.transform =
     `rotate(${rotation}deg)`;
 
-    result.innerHTML =
-    🎲 선택 중...;
+    result.innerHTML = "🎲 선택 중...";
 
-    setTimeout(()={
+    setTimeout(() => {
 
         result.innerHTML =
-        `🎉 오늘의 메뉴br${options[selected]}`;
+        `🎉 오늘의 메뉴<br>${options[selected]}`;
 
-        result.classList.remove(show);
-
+        result.classList.remove("show");
         void result.offsetWidth;
-
-        result.classList.add(show);
+        result.classList.add("show");
 
         const li =
-        document.createElement(li);
+        document.createElement("li");
 
         li.textContent =
         options[selected];
 
         history.prepend(li);
 
-        if(history.children.length  5){
+        if(history.children.length > 5){
             history.removeChild(
                 history.lastChild
             );
         }
 
-    },5000);
+    }, 5000);
 }
+</script>
 
-script
-
-body
-html
+</body>
+</html>
